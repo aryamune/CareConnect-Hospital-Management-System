@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | CareConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-body">
+
+    <div class="profile-container">
+
+        <div class="auth-brand">✚ CareConnect</div>
+
+        <div class="profile-avatar">👤</div>
+
+        <h2 class="profile-name">{{ user.name }}</h2>
+        <p class="profile-role">{{ user.role | title }}</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="profile-details">
+
+            <div class="profile-row">
+                <strong>Patient ID</strong>
+                <span>{{ user.id }}</span>
+            </div>
+
+            <div class="profile-row">
+                <strong>Full Name</strong>
+                <span>{{ user.name }}</span>
+            </div>
+
+            <div class="profile-row">
+                <strong>Email Address</strong>
+                <span>{{ user.email }}</span>
+            </div>
+
+            <div class="profile-row">
+                <strong>Phone Number</strong>
+                <span>{{ user.phone }}</span>
+            </div>
+
+            <div class="profile-row">
+                <strong>Account Role</strong>
+                <span>{{ user.role | title }}</span>
+            </div>
+
+            <div class="profile-row">
+                <strong>Registered On</strong>
+                <span>{{ user.created_at }}</span>
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('edit_profile') }}"
+           class="btn profile-button">
+            Edit Profile
+        </a>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="btn-outline profile-button">
+            Back to Dashboard
+        </a>
+
+        <div class="danger-zone">
+
+            <h3>Delete Account</h3>
+
+            <p>
+                This will permanently delete your account.
+            </p>
+
+            <form action="{{ url_for('delete_account') }}"
+                  method="POST"
+                  onsubmit="return confirm('Are you sure you want to permanently delete your account?');">
+
+                <input type="password"
+                       name="password"
+                       placeholder="Confirm your password"
+                       required>
+
+                <button type="submit" class="delete-btn">
+                    Delete Account
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

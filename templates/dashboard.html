@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | CareConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <h2>✚ CareConnect</h2>
+        <p class="sidebar-label">PATIENT PORTAL</p>
+
+        <a href="{{ url_for('dashboard') }}" class="active">
+            ▦ Dashboard
+        </a>
+
+        <a href="{{ url_for('profile') }}">
+            👤 My Profile
+        </a>
+
+        <span class="disabled-link">
+            📅 Appointments (Coming Soon)
+        </span>
+
+        <span class="disabled-link">
+            🩺 Find Doctors (Coming Soon)
+        </span>
+
+        <a href="{{ url_for('home') }}">
+            🏠 Homepage
+        </a>
+
+        <form action="{{ url_for('logout') }}" method="POST">
+            <button class="sidebar-logout" type="submit">
+                Logout
+            </button>
+        </form>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <h3>Patient Dashboard</h3>
+            <span>👤 {{ name }}</span>
+        </header>
+
+        <section class="welcome-banner">
+
+            <h1>Welcome, {{ name }}!</h1>
+
+            <p>
+                Manage your healthcare information
+                and patient account in one place.
+            </p>
+
+        </section>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <span>📅</span>
+                <h3>Appointments</h3>
+                <p>Coming Soon</p>
+            </div>
+
+            <div class="dashboard-card">
+                <span>🩺</span>
+                <h3>Find Doctors</h3>
+                <p>Coming Soon</p>
+            </div>
+
+            <div class="dashboard-card">
+                <span>👤</span>
+                <h3>My Profile</h3>
+                <a href="{{ url_for('profile') }}">
+                    View Profile →
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <span>⚙️</span>
+                <h3>Account Settings</h3>
+                <a href="{{ url_for('edit_profile') }}">
+                    Edit Profile →
+                </a>
+            </div>
+
+        </div>
+
+        <section class="dashboard-panel">
+
+            <h2>Recent Appointments</h2>
+
+            <div class="empty-state">
+                <span>📋</span>
+                <p>Appointment management is coming soon.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
