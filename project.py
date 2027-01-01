@@ -8,8 +8,7 @@ import os
 import secrets
 
 app = Flask(__name__)
-app.secret_key = secrets.token_hex(32)
-
+app.secret_key = os.getenv("SECRET_KEY") or secrets.token_hex(32)
 
 # Homepage
 @app.route("/")
